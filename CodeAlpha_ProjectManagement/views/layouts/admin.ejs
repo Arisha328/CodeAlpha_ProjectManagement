@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/flash') %>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a href="/admin" class="brand">
+        <span class="gradient-navy rounded-xl d-inline-flex align-items-center justify-content-center" style="width:34px;height:34px;">🛡️</span>
+        Admin Panel
+      </a>
+      <nav class="mt-2">
+        <p class="nav-section-title">Overview</p>
+        <a href="/admin" class="nav-link <%= currentPath === '/admin' ? 'active' : '' %>"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <p class="nav-section-title">Manage</p>
+        <a href="/admin/users" class="nav-link <%= currentPath === '/admin/users' ? 'active' : '' %>"><i class="bi bi-people-fill"></i> Users</a>
+        <a href="/admin/projects" class="nav-link <%= currentPath === '/admin/projects' ? 'active' : '' %>"><i class="bi bi-kanban-fill"></i> Projects</a>
+        <a href="/admin/tasks" class="nav-link <%= currentPath === '/admin/tasks' ? 'active' : '' %>"><i class="bi bi-check2-square"></i> Tasks</a>
+        <p class="nav-section-title">Back</p>
+        <a href="/dashboard" class="nav-link"><i class="bi bi-arrow-left-circle"></i> Exit to App</a>
+        <form action="/auth/logout" method="POST">
+          <button type="submit" class="nav-link border-0 bg-transparent w-100 text-start"><i class="bi bi-box-arrow-right"></i> Logout</button>
+        </form>
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <%- include('../partials/topbar') %>
+      <main class="page-body">
+        <%- body %>
+      </main>
+    </div>
+  </div>
+
+  <%- include('../partials/scripts') %>
+</body>
+</html>

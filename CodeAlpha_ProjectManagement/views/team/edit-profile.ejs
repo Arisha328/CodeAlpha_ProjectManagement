@@ -1,0 +1,53 @@
+<div class="mb-4">
+  <h2 class="fw-800 mb-1">My Profile</h2>
+  <p class="text-secondary mb-0">Update your personal information and avatar.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card-premium p-4 text-center">
+      <img src="<%= currentUser.avatar %>" class="avatar-lg mx-auto mb-3" id="avatarPreview" onerror="this.src='/images/default-avatar.png'">
+      <h5 class="fw-700 mb-0"><%= currentUser.name %></h5>
+      <p class="text-secondary small">@<%= currentUser.username %></p>
+      <span class="badge rounded-pill text-capitalize" style="background: var(--gray-100); color: var(--gray-800);"><%= currentUser.role %></span>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card-premium p-4">
+      <form action="/profile?_method=PUT" method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label fw-600">Profile Picture</label>
+          <input type="file" name="avatar" accept="image/*" class="form-control" onchange="previewAvatar(event)" />
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-600">Full Name</label>
+            <input type="text" name="name" class="form-control" value="<%= currentUser.name %>" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-600">Username</label>
+            <input type="text" name="username" class="form-control" value="<%= currentUser.username %>" pattern="[a-zA-Z0-9_.]{3,20}" required />
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-600">Job Title</label>
+          <input type="text" name="jobTitle" class="form-control" value="<%= currentUser.jobTitle %>" placeholder="e.g. Frontend Developer" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-600">Bio</label>
+          <textarea name="bio" class="form-control" rows="3" maxlength="300" placeholder="Tell your team a bit about yourself"><%= currentUser.bio %></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function previewAvatar(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    document.getElementById('avatarPreview').src = URL.createObjectURL(file);
+  }
+</script>

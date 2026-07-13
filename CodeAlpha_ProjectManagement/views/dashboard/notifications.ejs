@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-800 mb-0">Notifications</h2>
+  <% if (unreadCount > 0) { %>
+    <button class="btn btn-light-soft" id="markAllReadBtn"><i class="bi bi-check2-all me-1"></i> Mark all as read</button>
+  <% } %>
+</div>
+
+<div class="card-premium p-2">
+  <% if (notifications.length === 0) { %>
+    <div class="empty-state">
+      <div style="font-size: 3rem;">🔔</div>
+      <h5 class="fw-700 mt-2">You're all caught up!</h5>
+      <p>No notifications yet. We'll let you know when something happens.</p>
+    </div>
+  <% } else { %>
+    <% const icons = {
+      task_assigned: 'bi-person-check-fill text-primary',
+      task_completed: 'bi-check-circle-fill text-success',
+      comment_added: 'bi-chat-fill text-info',
+      project_updated: 'bi-pencil-fill text-warning',
+      member_joined: 'bi-person-plus-fill text-primary',
+      mention: 'bi-at text-danger',
+      deadline_reminder: 'bi-alarm-fill text-danger',
+    }; %>
+    <% notifications.forEach(function(n) { %>
+      <a href="<%= n.link %>" class="d-flex gap-3 align-items-start p-3 rounded-xl text-decoration-none text-body notif-item <%= !n.isRead ? 'bg-light-soft' : '' %>" style="<%= !n.isRead ? 'background: var(--royal-blue-light);' : '' %>" data-id="<%= n._id %>">
+        <div class="stat-icon" style="width:40px;height:40px;background: var(--gray-100);">
+          <i class="bi <%= icons[n.type] || 'bi-bell-fill' %>"></i>
+        </div>
+        <div class="flex-grow-1">
+          <div class="small"><%= n.message %></div>
+          <div class="text-secondary" style="font-size: 0.75rem;"><%= new Date(n.createdAt).toLocaleString() %></div>
+        </div>
+        <% if (!n.isRead) { %><span class="notif-dot position-relative" style="top:auto;right:auto;"></span><% } %>
+      </a>
+      <hr class="my-1 opacity-25" />
+    <% }) %>
+  <% } %>
+</div>
+
+<script>
+  document.querySelectorAll('.notif-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      fetch(`/notifications/${item.dataset.id}/read`, { method: 'PATCH' }).catch(() => {});
+    });
+  });
+  const markAllBtn = document.getElementById('markAllReadBtn');
+  if (markAllBtn) {
+    markAllBtn.addEventListener('click', async () => {
+      await fetch('/notifications/read-all', { method: 'PATCH' });
+      window.location.reload();
+    });
+  }
+</script>

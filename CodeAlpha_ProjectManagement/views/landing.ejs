@@ -1,0 +1,244 @@
+<!-- Hero -->
+<section class="hero-section">
+  <div class="container position-relative" style="z-index: 1;">
+    <div class="row align-items-center g-5 pt-5">
+      <div class="col-lg-6">
+        <span class="badge bg-white bg-opacity-10 text-white px-3 py-2 rounded-pill mb-3">✨ Built for fast-moving teams</span>
+        <h1 class="display-4 fw-800 mb-4">Manage Projects.<br/>Empower <span class="text-royal">Teams.</span></h1>
+        <p class="fs-5 opacity-75 mb-4">TaskFlow combines beautiful Kanban boards, real-time collaboration, and powerful task management into one workspace your team will actually enjoy using.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="/auth/register" class="btn btn-primary btn-lg px-4">Get Started Free <i class="bi bi-arrow-right ms-1"></i></a>
+          <a href="#how-it-works" class="btn btn-light-soft btn-lg px-4">See How It Works</a>
+        </div>
+        <div class="d-flex align-items-center gap-2 mt-4 opacity-75 small">
+          <i class="bi bi-check-circle-fill text-success"></i> No credit card required
+          <i class="bi bi-check-circle-fill text-success ms-3"></i> Free forever plan
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass rounded-xxl p-4 shadow-soft">
+          <div class="d-flex justify-content-between mb-3">
+            <span class="fw-700 text-white">Website Redesign</span>
+            <span class="badge bg-white bg-opacity-25 text-white">Active</span>
+          </div>
+          <div class="row g-2">
+            <div class="col-4">
+              <div class="bg-white bg-opacity-10 rounded-xl p-2 text-white small mb-2">To Do</div>
+              <div class="bg-white rounded-xl p-2 mb-2 shadow-sm"><span class="badge-priority High">High</span><div class="small fw-600 mt-1">Design hero section</div></div>
+              <div class="bg-white rounded-xl p-2 shadow-sm"><span class="badge-priority Medium">Medium</span><div class="small fw-600 mt-1">Update color palette</div></div>
+            </div>
+            <div class="col-4">
+              <div class="bg-white bg-opacity-10 rounded-xl p-2 text-white small mb-2">In Progress</div>
+              <div class="bg-white rounded-xl p-2 mb-2 shadow-sm"><span class="badge-priority Urgent">Urgent</span><div class="small fw-600 mt-1">MongoDB setup</div></div>
+            </div>
+            <div class="col-4">
+              <div class="bg-white bg-opacity-10 rounded-xl p-2 text-white small mb-2">Completed</div>
+              <div class="bg-white rounded-xl p-2 shadow-sm opacity-75"><span class="badge-priority Low">Low</span><div class="small fw-600 mt-1 text-decoration-line-through">Kickoff notes</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-counter text-royal">12,000+</div>
+        <div class="text-secondary fw-600">Teams Onboarded</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-counter text-royal">1.2M+</div>
+        <div class="text-secondary fw-600">Tasks Completed</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-counter text-royal">98%</div>
+        <div class="text-secondary fw-600">Customer Satisfaction</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-counter text-royal">150+</div>
+        <div class="text-secondary fw-600">Countries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="py-5" style="background: var(--soft-gray);">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="text-royal fw-700 small text-uppercase">Features</span>
+      <h2 class="fw-800 mt-2">Everything your team needs</h2>
+      <p class="text-secondary fs-5">One workspace to plan, track, and ship — without the chaos.</p>
+    </div>
+    <div class="row g-4">
+      <% const features = [
+        { icon: 'bi-kanban-fill', title: 'Kanban Boards', desc: 'Drag-and-drop task cards across fully customizable columns.' },
+        { icon: 'bi-people-fill', title: 'Team Collaboration', desc: 'Invite members, assign tasks, and mention teammates in comments.' },
+        { icon: 'bi-lightning-charge-fill', title: 'Real-Time Updates', desc: 'Live notifications and board sync powered by Socket.io.' },
+        { icon: 'bi-calendar3', title: 'Calendar View', desc: 'Never miss a deadline with weekly and monthly views.' },
+        { icon: 'bi-bar-chart-fill', title: 'Insightful Dashboards', desc: 'Track progress with beautiful Chart.js analytics.' },
+        { icon: 'bi-shield-lock-fill', title: 'Role-Based Access', desc: 'Admin, manager, and member roles keep permissions clear.' },
+      ]; %>
+      <% features.forEach(f => { %>
+        <div class="col-md-6 col-lg-4">
+          <div class="card-premium p-4 h-100">
+            <div class="stat-icon gradient-brand text-white mb-3"><i class="bi <%= f.icon %>"></i></div>
+            <h5 class="fw-700"><%= f.title %></h5>
+            <p class="text-secondary mb-0"><%= f.desc %></p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="py-5 bg-white">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="text-royal fw-700 small text-uppercase">How It Works</span>
+      <h2 class="fw-800 mt-2">Get started in minutes</h2>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="stat-icon gradient-brand text-white mx-auto mb-3" style="width:56px;height:56px;font-size:1.4rem;">1</div>
+        <h5 class="fw-700">Create your workspace</h5>
+        <p class="text-secondary">Sign up free and set up your first project in seconds.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-icon gradient-brand text-white mx-auto mb-3" style="width:56px;height:56px;font-size:1.4rem;">2</div>
+        <h5 class="fw-700">Invite your team</h5>
+        <p class="text-secondary">Add teammates, assign roles, and start collaborating instantly.</p>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-icon gradient-brand text-white mx-auto mb-3" style="width:56px;height:56px;font-size:1.4rem;">3</div>
+        <h5 class="fw-700">Ship faster together</h5>
+        <p class="text-secondary">Track progress on boards, calendars, and dashboards in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5" style="background: var(--soft-gray);">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="text-royal fw-700 small text-uppercase">Testimonials</span>
+      <h2 class="fw-800 mt-2">Loved by teams everywhere</h2>
+    </div>
+    <div class="row g-4">
+      <% const testimonials = [
+        { name: 'Sara Ahmed', role: 'Product Manager', quote: 'TaskFlow completely changed how our team plans sprints. The board is gorgeous and fast.' },
+        { name: 'Bilal Raza', role: 'Engineering Lead', quote: 'Real-time updates mean nobody is ever out of sync. It just works.' },
+        { name: 'Hina Malik', role: 'Design Director', quote: 'Finally a PM tool that looks as good as the products we build.' },
+      ]; %>
+      <% testimonials.forEach(t => { %>
+        <div class="col-md-4">
+          <div class="card-premium p-4 h-100">
+            <div class="text-warning mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p class="fst-italic">"<%= t.quote %>"</p>
+            <div class="fw-700"><%= t.name %></div>
+            <div class="text-secondary small"><%= t.role %></div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="py-5 bg-white">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <span class="text-royal fw-700 small text-uppercase">Pricing</span>
+      <h2 class="fw-800 mt-2">Simple, transparent pricing</h2>
+      <p class="text-secondary fs-5">Demo pricing UI — no real billing is processed.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="pricing-card card-premium p-4 h-100">
+          <h5 class="fw-700">Starter</h5>
+          <div class="display-6 fw-800 my-3">$0</div>
+          <p class="text-secondary">For individuals getting started</p>
+          <ul class="list-unstyled d-flex flex-column gap-2 my-4">
+            <li><i class="bi bi-check2 text-success"></i> Up to 3 projects</li>
+            <li><i class="bi bi-check2 text-success"></i> Unlimited tasks</li>
+            <li><i class="bi bi-check2 text-success"></i> Basic dashboard</li>
+          </ul>
+          <a href="/auth/register" class="btn btn-outline-primary w-100">Start Free</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pricing-card featured card-premium p-4 h-100">
+          <span class="badge bg-royal mb-2">Most Popular</span>
+          <h5 class="fw-700">Pro</h5>
+          <div class="display-6 fw-800 my-3">$12<span class="fs-6 text-secondary">/mo</span></div>
+          <p class="text-secondary">For growing teams</p>
+          <ul class="list-unstyled d-flex flex-column gap-2 my-4">
+            <li><i class="bi bi-check2 text-success"></i> Unlimited projects</li>
+            <li><i class="bi bi-check2 text-success"></i> Real-time collaboration</li>
+            <li><i class="bi bi-check2 text-success"></i> Advanced analytics</li>
+            <li><i class="bi bi-check2 text-success"></i> Priority support</li>
+          </ul>
+          <a href="/auth/register" class="btn btn-primary w-100">Start Free Trial</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pricing-card card-premium p-4 h-100">
+          <h5 class="fw-700">Enterprise</h5>
+          <div class="display-6 fw-800 my-3">Custom</div>
+          <p class="text-secondary">For large organizations</p>
+          <ul class="list-unstyled d-flex flex-column gap-2 my-4">
+            <li><i class="bi bi-check2 text-success"></i> SSO & advanced security</li>
+            <li><i class="bi bi-check2 text-success"></i> Dedicated support</li>
+            <li><i class="bi bi-check2 text-success"></i> Custom integrations</li>
+          </ul>
+          <a href="#" class="btn btn-outline-primary w-100">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-5" style="background: var(--soft-gray);">
+  <div class="container py-4" style="max-width: 800px;">
+    <div class="text-center mb-5">
+      <span class="text-royal fw-700 small text-uppercase">FAQ</span>
+      <h2 class="fw-800 mt-2">Frequently asked questions</h2>
+    </div>
+    <div class="accordion" id="faqAccordion">
+      <% const faqs = [
+        { q: 'Is TaskFlow really free to use?', a: 'Yes! The Starter plan is free forever, with no credit card required.' },
+        { q: 'Can I invite my whole team?', a: 'Absolutely. Invite unlimited teammates to any project via their email address.' },
+        { q: 'Does TaskFlow support real-time updates?', a: 'Yes, boards and notifications update instantly using Socket.io.' },
+        { q: 'Is my data secure?', a: 'Passwords are hashed with bcrypt and all routes are protected with session-based authentication.' },
+      ]; %>
+      <% faqs.forEach((f, i) => { %>
+        <div class="accordion-item mb-2 rounded-xl overflow-hidden border-0 shadow-soft">
+          <h2 class="accordion-header">
+            <button class="accordion-button <%= i !== 0 ? 'collapsed' : '' %>" type="button" data-bs-toggle="collapse" data-bs-target="#faq<%= i %>">
+              <%= f.q %>
+            </button>
+          </h2>
+          <div id="faq<%= i %>" class="accordion-collapse collapse <%= i === 0 ? 'show' : '' %>" data-bs-parent="#faqAccordion">
+            <div class="accordion-body text-secondary"><%= f.a %></div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 gradient-brand text-white text-center">
+  <div class="container py-4">
+    <h2 class="fw-800 mb-3">Ready to transform how your team works?</h2>
+    <p class="fs-5 opacity-90 mb-4">Join thousands of teams already shipping faster with TaskFlow.</p>
+    <a href="/auth/register" class="btn btn-light btn-lg px-5 fw-700">Get Started Free</a>
+  </div>
+</section>

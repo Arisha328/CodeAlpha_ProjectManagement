@@ -1,0 +1,56 @@
+<div class="mb-4">
+  <h2 class="fw-800 mb-1">Manage Users</h2>
+  <p class="text-secondary mb-0"><%= users.length %> registered users.</p>
+</div>
+
+<div class="card-premium p-2">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr class="text-secondary small text-uppercase">
+          <th>User</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Joined</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(function(u) { %>
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <img src="<%= u.avatar %>" class="avatar-sm" onerror="this.src='/images/default-avatar.png'">
+                <div>
+                  <div class="fw-600 small"><%= u.name %></div>
+                  <div class="text-secondary" style="font-size: 0.75rem;"><%= u.email %></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <form action="/admin/users/<%= u._id %>/role?_method=PATCH" method="POST">
+                <select name="role" class="form-select form-select-sm" onchange="this.form.submit()" style="width: 120px;">
+                  <option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                  <option value="manager" <%= u.role === 'manager' ? 'selected' : '' %>>Manager</option>
+                  <option value="member" <%= u.role === 'member' ? 'selected' : '' %>>Member</option>
+                </select>
+              </form>
+            </td>
+            <td>
+              <span class="badge rounded-pill <%= u.isActive ? 'text-bg-success' : 'text-bg-secondary' %>"><%= u.isActive ? 'Active' : 'Inactive' %></span>
+            </td>
+            <td class="text-secondary small"><%= new Date(u.createdAt).toLocaleDateString() %></td>
+            <td class="text-end">
+              <form action="/admin/users/<%= u._id %>/toggle-active?_method=PATCH" method="POST" class="d-inline">
+                <button class="btn btn-light-soft btn-sm" title="Toggle active"><i class="bi bi-power"></i></button>
+              </form>
+              <form action="/admin/users/<%= u._id %>?_method=DELETE" method="POST" class="d-inline" data-confirm="Delete this user permanently?">
+                <button class="btn btn-danger-soft btn-sm" title="Delete"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

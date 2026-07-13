@@ -1,0 +1,49 @@
+{
+  "name": "codealpha-project-management",
+  "version": "1.0.0",
+  "description": "A premium, production-ready Project Management Tool (ClickUp/Trello/Asana-inspired) built for the CodeAlpha Full Stack Development Internship - Task 3.",
+  "main": "app.js",
+  "private": true,
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node utils/seed.js"
+  },
+  "keywords": [
+    "project-management",
+    "kanban",
+    "task-manager",
+    "nodejs",
+    "express",
+    "mongodb",
+    "socket.io",
+    "codealpha"
+  ],
+  "author": "CodeAlpha Intern",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.3",
+    "connect-flash": "^0.1.1",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.0",
+    "express-validator": "^7.1.0",
+    "helmet": "^7.1.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.5.1",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.1",
+    "nanoid": "^3.3.7",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

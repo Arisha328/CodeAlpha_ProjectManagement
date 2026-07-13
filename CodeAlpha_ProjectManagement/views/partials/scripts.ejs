@@ -1,0 +1,13 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sortablejs/1.15.2/Sortable.min.js"></script>
+
+<script>
+  window.CURRENT_USER = <%- JSON.stringify(typeof currentUser !== 'undefined' && currentUser ? { id: currentUser._id, name: currentUser.name, avatar: currentUser.avatar } : null) %>;
+</script>
+<script src="/js/main.js"></script>
+<script src="/js/socket-client.js"></script>
+<% if (typeof extraScripts !== 'undefined') { %>
+  <% extraScripts.forEach(function(s) { %><script src="<%= s %>"></script><% }) %>
+<% } %>

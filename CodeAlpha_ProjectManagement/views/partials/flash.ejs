@@ -1,0 +1,22 @@
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <% if (typeof successMessages !== 'undefined' && successMessages.length) { %>
+    <% successMessages.forEach(function(msg) { %>
+      <div class="toast align-items-center text-bg-success border-0 show rounded-xl mb-2" role="alert" data-bs-autohide="true" data-bs-delay="4000">
+        <div class="d-flex">
+          <div class="toast-body"><i class="bi bi-check-circle-fill me-2"></i><%= msg %></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+  <% if (typeof errorMessages !== 'undefined' && errorMessages.length) { %>
+    <% errorMessages.forEach(function(msg) { %>
+      <div class="toast align-items-center text-bg-danger border-0 show rounded-xl mb-2" role="alert" data-bs-autohide="true" data-bs-delay="5000">
+        <div class="d-flex">
+          <div class="toast-body"><i class="bi bi-exclamation-triangle-fill me-2"></i><%= msg %></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>

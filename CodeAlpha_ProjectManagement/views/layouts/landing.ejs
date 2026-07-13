@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/flash') %>
+
+  <nav class="navbar navbar-expand-lg fixed-top glass py-3">
+    <div class="container">
+      <a class="navbar-brand fw-800 d-flex align-items-center gap-2" href="/">
+        <span class="gradient-brand rounded-xl d-inline-flex align-items-center justify-content-center" style="width:36px;height:36px;">🚀</span>
+        <%= appName %>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="landingNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4">
+          <li class="nav-item"><a class="nav-link fw-600" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link fw-600" href="#how-it-works">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link fw-600" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link fw-600" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="btn btn-light-soft" href="/auth/login">Log In</a></li>
+          <li class="nav-item"><a class="btn btn-primary" href="/auth/register">Get Started Free</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <%- body %>
+
+  <footer class="gradient-navy text-white pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="fw-800 fs-4 mb-3">🚀 <%= appName %></div>
+          <p class="opacity-75">The all-in-one project management platform built for fast-moving teams.</p>
+          <div class="d-flex gap-3 fs-5">
+            <a href="#" class="text-white"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="text-white"><i class="bi bi-github"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="text-uppercase small opacity-50 mb-3">Product</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 opacity-75">
+            <li><a href="#features" class="text-white">Features</a></li>
+            <li><a href="#pricing" class="text-white">Pricing</a></li>
+            <li><a href="#" class="text-white">Integrations</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="text-uppercase small opacity-50 mb-3">Company</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 opacity-75">
+            <li><a href="#" class="text-white">About</a></li>
+            <li><a href="#" class="text-white">Careers</a></li>
+            <li><a href="#" class="text-white">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="text-uppercase small opacity-50 mb-3">Stay Updated</h6>
+          <form class="d-flex gap-2">
+            <input type="email" class="form-control" placeholder="you@company.com" />
+            <button class="btn btn-primary" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <hr class="opacity-25 my-4" />
+      <div class="d-flex justify-content-between flex-wrap gap-2 small opacity-50">
+        <span>&copy; <%= new Date().getFullYear() %> <%= appName %>. Built for the CodeAlpha Internship.</span>
+        <span>Privacy · Terms · Security</span>
+      </div>
+    </div>
+  </footer>
+
+  <%- include('../partials/scripts') %>
+</body>
+</html>

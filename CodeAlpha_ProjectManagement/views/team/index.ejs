@@ -1,0 +1,59 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="fw-800 mb-1"><%= project.name %> — Team</h2>
+    <p class="text-secondary mb-0">Manage who has access to this project.</p>
+  </div>
+  <a href="/projects/<%= project._id %>" class="btn btn-light-soft"><i class="bi bi-arrow-left me-1"></i> Back to Board</a>
+</div>
+
+<div class="card-premium p-4 mb-4">
+  <h6 class="fw-700 mb-3">Invite a Member</h6>
+  <form action="/projects/<%= project._id %>/invite" method="POST" class="d-flex gap-2 flex-wrap">
+    <input type="email" name="email" class="form-control" placeholder="teammate@company.com" style="max-width: 320px;" required />
+    <button type="submit" class="btn btn-primary"><i class="bi bi-person-plus-fill me-1"></i> Invite</button>
+  </form>
+</div>
+
+<div class="card-premium p-2">
+  <div class="p-3 d-flex justify-content-between fw-700 small text-secondary text-uppercase">
+    <span>Member</span>
+    <span>Role</span>
+  </div>
+  <hr class="my-0 opacity-25" />
+
+  <div class="d-flex justify-content-between align-items-center p-3">
+    <div class="d-flex align-items-center gap-3">
+      <img src="<%= project.owner.avatar %>" class="avatar-md" onerror="this.src='/images/default-avatar.png'">
+      <div>
+        <div class="fw-600"><%= project.owner.name %></div>
+        <div class="text-secondary small"><%= project.owner.email %></div>
+      </div>
+    </div>
+    <span class="badge rounded-pill bg-royal text-white px-3 py-2">Owner</span>
+  </div>
+  <hr class="my-0 opacity-25" />
+
+  <% project.members.forEach(function(m) { if (!m.user || m.user._id.toString() === project.owner._id.toString()) return; %>
+    <div class="d-flex justify-content-between align-items-center p-3">
+      <div class="d-flex align-items-center gap-3">
+        <img src="<%= m.user.avatar %>" class="avatar-md" onerror="this.src='/images/default-avatar.png'">
+        <div>
+          <div class="fw-600"><%= m.user.name %></div>
+          <div class="text-secondary small"><%= m.user.email %></div>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <form action="/projects/<%= project._id %>/members/<%= m.user._id %>/role?_method=PATCH" method="POST">
+          <select name="role" class="form-select form-select-sm" onchange="this.form.submit()" style="width: 130px;">
+            <option value="member" <%= m.role === 'member' ? 'selected' : '' %>>Member</option>
+            <option value="manager" <%= m.role === 'manager' ? 'selected' : '' %>>Manager</option>
+          </select>
+        </form>
+        <form action="/projects/<%= project._id %>/members/<%= m.user._id %>?_method=DELETE" method="POST" data-confirm="Remove this member from the project?">
+          <button class="btn btn-danger-soft btn-icon" title="Remove"><i class="bi bi-trash"></i></button>
+        </form>
+      </div>
+    </div>
+    <hr class="my-0 opacity-25" />
+  <% }) %>
+</div>

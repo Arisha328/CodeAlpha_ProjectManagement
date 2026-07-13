@@ -1,0 +1,23 @@
+<div class="text-center mb-4">
+  <h2 class="fw-800">Welcome back 👋</h2>
+  <p class="text-secondary">Log in to continue to your workspace</p>
+</div>
+
+<form action="/auth/login" method="POST" class="d-flex flex-column gap-3" novalidate>
+  <div>
+    <label class="form-label fw-600">Email or Username</label>
+    <input type="text" name="emailOrUsername" class="form-control" placeholder="you@company.com" required autofocus />
+  </div>
+  <div>
+    <div class="d-flex justify-content-between">
+      <label class="form-label fw-600">Password</label>
+      <a href="/auth/forgot-password" class="small text-royal fw-600">Forgot password?</a>
+    </div>
+    <input type="password" name="password" class="form-control" placeholder="••••••••" required minlength="6" />
+  </div>
+  <button type="submit" class="btn btn-primary w-100 py-2 mt-2">Log In</button>
+</form>
+
+<p class="text-center text-secondary mt-4">
+  Don't have an account? <a href="/auth/register" class="text-royal fw-700">Sign up free</a>
+</p>

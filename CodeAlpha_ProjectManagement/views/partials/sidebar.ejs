@@ -1,0 +1,55 @@
+<aside class="sidebar" id="appSidebar">
+  <a href="/dashboard" class="brand">
+    <span class="gradient-brand rounded-xl d-inline-flex align-items-center justify-content-center" style="width:34px;height:34px;">🚀</span>
+    <%= appName %>
+  </a>
+
+  <nav class="mt-2">
+    <p class="nav-section-title">Main</p>
+    <a href="/dashboard" class="nav-link <%= currentPath === '/dashboard' ? 'active' : '' %>">
+      <i class="bi bi-grid-1x2-fill"></i> Dashboard
+    </a>
+    <a href="/projects" class="nav-link <%= currentPath && currentPath.startsWith('/projects') ? 'active' : '' %>">
+      <i class="bi bi-kanban-fill"></i> Projects
+    </a>
+    <a href="/calendar" class="nav-link <%= currentPath === '/calendar' ? 'active' : '' %>">
+      <i class="bi bi-calendar3"></i> Calendar
+    </a>
+    <a href="/team" class="nav-link <%= currentPath && currentPath.startsWith('/team') ? 'active' : '' %>">
+      <i class="bi bi-people-fill"></i> Team
+    </a>
+    <a href="/search" class="nav-link <%= currentPath === '/search' ? 'active' : '' %>">
+      <i class="bi bi-search"></i> Search
+    </a>
+    <a href="/notifications" class="nav-link <%= currentPath === '/notifications' ? 'active' : '' %>">
+      <i class="bi bi-bell-fill"></i> Notifications
+    </a>
+
+    <% if (typeof myProjects !== 'undefined' && myProjects && myProjects.length) { %>
+      <p class="nav-section-title">My Projects</p>
+      <% myProjects.slice(0,6).forEach(function(p) { %>
+        <a href="/projects/<%= p._id %>" class="nav-link">
+          <span class="sidebar-project-dot" style="background: <%= p.color %>"></span>
+          <span class="text-truncate"><%= p.icon %> <%= p.name %></span>
+        </a>
+      <% }) %>
+    <% } %>
+
+    <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'admin') { %>
+      <p class="nav-section-title">Administration</p>
+      <a href="/admin" class="nav-link <%= currentPath && currentPath.startsWith('/admin') ? 'active' : '' %>">
+        <i class="bi bi-shield-lock-fill"></i> Admin Panel
+      </a>
+    <% } %>
+
+    <p class="nav-section-title">Account</p>
+    <a href="/profile" class="nav-link <%= currentPath === '/profile' ? 'active' : '' %>">
+      <i class="bi bi-person-circle"></i> My Profile
+    </a>
+    <form action="/auth/logout" method="POST">
+      <button type="submit" class="nav-link border-0 bg-transparent w-100 text-start">
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </button>
+    </form>
+  </nav>
+</aside>

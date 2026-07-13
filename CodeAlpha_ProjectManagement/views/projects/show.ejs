@@ -1,0 +1,165 @@
+<div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-3">
+  <div class="d-flex align-items-center gap-3">
+    <div class="stat-icon" style="background: <%= project.color %>22; color: <%= project.color %>; font-size: 1.6rem; width: 54px; height: 54px;"><%= project.icon %></div>
+    <div>
+      <h2 class="fw-800 mb-1"><%= project.name %></h2>
+      <p class="text-secondary mb-0"><%= allTasksCount %> tasks · <%= project.members.length + 1 %> members <% if (project.deadline) { %> · Due <%= new Date(project.deadline).toLocaleDateString() %><% } %></p>
+    </div>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <div class="avatar-stack me-2">
+      <img src="<%= project.owner.avatar %>" class="avatar-sm" title="<%= project.owner.name %> (Owner)" onerror="this.src='/images/default-avatar.png'">
+      <% project.members.slice(0,4).forEach(function(m) { if (m.user && m.user._id.toString() !== project.owner._id.toString()) { %>
+        <img src="<%= m.user.avatar %>" class="avatar-sm" title="<%= m.user.name %>" onerror="this.src='/images/default-avatar.png'">
+      <% } }) %>
+    </div>
+    <a href="/projects/<%= project._id %>/team" class="btn btn-light-soft"><i class="bi bi-people me-1"></i> Team</a>
+    <a href="/projects/<%= project._id %>/edit" class="btn btn-light-soft"><i class="bi bi-pencil me-1"></i> Edit</a>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newTaskModal"><i class="bi bi-plus-lg me-1"></i> Add Task</button>
+  </div>
+</div>
+
+<div class="kanban-board" id="kanbanBoard" data-project-id="<%= project._id %>">
+  <% project.columns.forEach(function(col) { %>
+    <div class="kanban-column">
+      <div class="kanban-column-header">
+        <span><%= col %></span>
+        <span class="kanban-column-count"><%= tasksByColumn[col].length %></span>
+      </div>
+      <div class="kanban-cards" data-column="<%= col %>">
+        <% tasksByColumn[col].forEach(function(t) { %>
+          <div class="task-card" data-task-id="<%= t._id %>">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="task-title"><%= t.title %></div>
+            </div>
+            <% if (t.labels && t.labels.length) { %>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <% t.labels.forEach(function(l) { %><span class="label-chip"><%= l %></span><% }) %>
+              </div>
+            <% } %>
+            <% if (t.checklist && t.checklist.length) { %>
+              <div class="text-secondary small mb-1"><i class="bi bi-list-check"></i> <%= t.checklist.filter(c => c.isDone).length %>/<%= t.checklist.length %></div>
+            <% } %>
+            <div class="task-meta">
+              <span class="badge-priority <%= t.priority %>"><%= t.priority %></span>
+              <div class="avatar-stack">
+                <% (t.assignees || []).slice(0,3).forEach(function(a) { %>
+                  <img src="<%= a.avatar %>" title="<%= a.name %>" onerror="this.src='/images/default-avatar.png'">
+                <% }) %>
+              </div>
+            </div>
+            <% if (t.dueDate) { %>
+              <div class="text-secondary mt-2" style="font-size: 0.72rem;"><i class="bi bi-calendar3 me-1"></i><%= new Date(t.dueDate).toLocaleDateString() %></div>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<!-- New Task Modal -->
+<div class="modal fade" id="newTaskModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-xl">
+      <form action="/projects/<%= project._id %>/tasks" method="POST">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-700">Create New Task</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-600">Title</label>
+            <input type="text" name="title" class="form-control" placeholder="e.g. Design the landing page" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-600">Description</label>
+            <textarea name="description" class="form-control" rows="3" placeholder="Add more details..."></textarea>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label fw-600">Column</label>
+              <select name="column" class="form-select">
+                <% project.columns.forEach(function(col) { %><option value="<%= col %>"><%= col %></option><% }) %>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-600">Priority</label>
+              <select name="priority" class="form-select">
+                <option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-600">Due Date</label>
+              <input type="date" name="dueDate" class="form-control" />
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-600">Assign To</label>
+              <select name="assignees" class="form-select" multiple>
+                <option value="<%= project.owner._id %>"><%= project.owner.name %></option>
+                <% project.members.forEach(function(m) { if (m.user && m.user._id.toString() !== project.owner._id.toString()) { %>
+                  <option value="<%= m.user._id %>"><%= m.user.name %></option>
+                <% } }) %>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-600">Labels (comma separated)</label>
+              <input type="text" name="labels" class="form-control" placeholder="design, frontend" />
+            </div>
+          </div>
+          <div class="mb-1">
+            <label class="form-label fw-600">Estimated Hours</label>
+            <input type="number" name="estimatedHours" class="form-control" min="0" step="0.5" style="max-width: 160px;" />
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light-soft" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Task Detail Modal -->
+<div class="modal fade" id="taskDetailModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content rounded-xl">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-700" id="taskModalTitle">Task Title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex gap-3 mb-3 flex-wrap">
+          <span class="badge-priority Medium" id="taskModalPriority">Medium</span>
+          <span class="text-secondary small"><i class="bi bi-calendar3 me-1"></i><span id="taskModalDueDate">No due date</span></span>
+        </div>
+        <p class="text-secondary" id="taskModalDescription">Description</p>
+
+        <div class="mb-3">
+          <label class="form-label fw-600 small">Assignees</label>
+          <div id="taskModalAssignees"></div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-600 small">Checklist</label>
+          <div id="taskModalChecklist"></div>
+        </div>
+
+        <hr />
+        <label class="form-label fw-600 small">Comments</label>
+        <div id="taskModalComments" class="mb-3" style="max-height: 240px; overflow-y: auto;"></div>
+        <form id="taskCommentForm" class="d-flex gap-2">
+          <input type="text" id="taskCommentInput" class="form-control" placeholder="Write a comment... use @username to mention" />
+          <button type="submit" class="btn btn-primary"><i class="bi bi-send-fill"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="fab" data-bs-toggle="modal" data-bs-target="#newTaskModal" title="Add Task"><i class="bi bi-plus-lg fs-4"></i></button>
+
+<script src="/js/kanban.js"></script>

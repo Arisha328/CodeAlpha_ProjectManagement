@@ -1,0 +1,53 @@
+<div class="mb-4">
+  <h2 class="fw-800 mb-1"><%= project ? 'Edit Project' : 'Create New Project' %></h2>
+  <p class="text-secondary mb-0">Fill in the details below to <%= project ? 'update your' : 'set up a new' %> project.</p>
+</div>
+
+<div class="card-premium p-4" style="max-width: 640px;">
+  <form action="<%= project ? '/projects/' + project._id : '/projects' %>" method="POST">
+    <% if (project) { %><input type="hidden" name="_method" value="PUT" /><% } %>
+
+    <div class="mb-3">
+      <label class="form-label fw-600">Project Name</label>
+      <input type="text" name="name" class="form-control" placeholder="e.g. Website Redesign" required value="<%= project ? project.name : '' %>" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-600">Description</label>
+      <textarea name="description" class="form-control" rows="3" placeholder="What is this project about?"><%= project ? project.description : '' %></textarea>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-600">Icon (emoji)</label>
+        <input type="text" name="icon" class="form-control" maxlength="4" value="<%= project ? project.icon : '📁' %>" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-600">Color</label>
+        <input type="color" name="color" class="form-control form-control-color w-100" value="<%= project ? project.color : '#4361ee' %>" />
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-600">Deadline</label>
+        <input type="date" name="deadline" class="form-control" value="<%= project && project.deadline ? new Date(project.deadline).toISOString().slice(0,10) : '' %>" />
+      </div>
+      <% if (project) { %>
+      <div class="col-md-6">
+        <label class="form-label fw-600">Status</label>
+        <select name="status" class="form-select">
+          <% ['active','on-hold','completed','archived'].forEach(function(s) { %>
+            <option value="<%= s %>" <%= project.status === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+      <button type="submit" class="btn btn-primary px-4"><%= project ? 'Save Changes' : 'Create Project' %></button>
+      <a href="<%= project ? '/projects/' + project._id : '/projects' %>" class="btn btn-light-soft px-4">Cancel</a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,41 @@
+<div class="mb-4">
+  <h2 class="fw-800 mb-1">Manage Tasks</h2>
+  <p class="text-secondary mb-0">Latest 200 tasks across all projects.</p>
+</div>
+
+<div class="card-premium p-2">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr class="text-secondary small text-uppercase">
+          <th>Task</th>
+          <th>Project</th>
+          <th>Priority</th>
+          <th>Assignees</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% tasks.forEach(function(t) { %>
+          <tr>
+            <td class="fw-600 small"><%= t.title %></td>
+            <td class="small"><%= t.project ? t.project.name : '—' %></td>
+            <td><span class="badge-priority <%= t.priority %>"><%= t.priority %></span></td>
+            <td>
+              <div class="avatar-stack">
+                <% (t.assignees || []).forEach(function(a) { %>
+                  <img src="<%= a.avatar %>" class="avatar-sm" onerror="this.src='/images/default-avatar.png'">
+                <% }) %>
+              </div>
+            </td>
+            <td class="text-end">
+              <form action="/admin/tasks/<%= t._id %>?_method=DELETE" method="POST" class="d-inline" data-confirm="Delete this task?">
+                <button class="btn btn-danger-soft btn-sm"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

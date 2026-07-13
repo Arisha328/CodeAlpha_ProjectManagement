@@ -1,0 +1,44 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="fw-800 mb-1">Projects</h2>
+    <p class="text-secondary mb-0">All the projects you own or collaborate on.</p>
+  </div>
+  <a href="/projects/new" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> New Project</a>
+</div>
+
+<% if (projectsWithStats.length === 0) { %>
+  <div class="card-premium empty-state">
+    <div style="font-size: 3.5rem;">📁</div>
+    <h5 class="fw-700 mt-2">No projects yet</h5>
+    <p>Create your first project to start organizing tasks with your team.</p>
+    <a href="/projects/new" class="btn btn-primary mt-2">Create a Project</a>
+  </div>
+<% } else { %>
+  <div class="row g-3">
+    <% projectsWithStats.forEach(function(item) { const p = item.project; %>
+      <div class="col-md-6 col-lg-4">
+        <a href="/projects/<%= p._id %>" class="text-decoration-none text-body">
+          <div class="card-premium p-4 h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="stat-icon" style="background: <%= p.color %>22; color: <%= p.color %>; font-size: 1.4rem;"><%= p.icon %></div>
+              <span class="badge rounded-pill text-capitalize" style="background: var(--gray-100); color: var(--gray-800);"><%= p.status %></span>
+            </div>
+            <h5 class="fw-700 mb-1"><%= p.name %></h5>
+            <p class="text-secondary small mb-3" style="min-height: 40px;"><%= (p.description || 'No description provided.').slice(0, 90) %></p>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-secondary small"><%= item.completed %>/<%= item.total %> tasks</span>
+              <span class="fw-700 small text-royal"><%= item.progress %>%</span>
+            </div>
+            <div class="progress-thin mb-3"><span style="width: <%= item.progress %>%; background: <%= p.color %>;"></span></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="avatar-stack">
+                <img src="<%= p.owner.avatar %>" class="avatar-sm" onerror="this.src='/images/default-avatar.png'">
+              </div>
+              <span class="text-secondary small"><%= p.deadline ? new Date(p.deadline).toLocaleDateString() : 'No deadline' %></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
